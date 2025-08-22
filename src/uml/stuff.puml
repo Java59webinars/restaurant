@@ -1,0 +1,60 @@
+@startuml
+skinparam classAttributeIconSize 0
+title Staff Module (HR + Shift List)
+
+enum Specialization {
+  PIZZA
+  GRILL
+  PASTRY
+  COCKTAILS
+  SUSHI
+}
+
+abstract class Employee {
+  id : String
+  name : String
+  specializations : ArrayList
+  canCook(spec) : boolean
+}
+
+class Chef
+class Cook
+
+Employee <|-- Chef
+Employee <|-- Cook
+
+class StaffRoster {
+  chef : Chef
+  hiredCooks : ArrayList
+  onDutyCookIds : ArrayList
+  getHiredCooksCopy() : ArrayList
+  getOnDutyCookIdsCopy() : ArrayList
+}
+
+abstract class StaffServiceBase {
+  setChef(chef)
+  getChef() : Chef
+  clearChef()
+  hireCook(cook)
+  fireCookById(cookId) : boolean
+  getAllHiredCooks() : ArrayList
+  addSpecialization(cookId, spec) : boolean
+  removeSpecialization(cookId, spec) : boolean
+  startShift(cookId) : boolean
+  endShift(cookId) : boolean
+  isOnDuty(cookId) : boolean
+  getOnDutyCooks() : ArrayList
+  getOnDutyBySpec(spec) : ArrayList
+  hasCookFor(spec) : boolean
+  getAvailableSpecsExcludeChef() : ArrayList
+}
+
+class StaffService
+
+StaffServiceBase <|-- StaffService
+StaffService --* StaffRoster : holds
+
+Chef ..> Specialization
+Cook ..> Specialization
+Employee ..> Specialization
+@enduml

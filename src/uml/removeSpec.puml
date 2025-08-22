@@ -1,0 +1,26 @@
+@startuml
+skinparam ParticipantPadding 10
+
+actor Manager as MAN
+participant StaffService as STAFF
+participant StaffRoster as ROSTER
+
+MAN -> STAFF: removeSpecialization(cookId, spec)
+STAFF -> ROSTER: findCookById(cookId)
+ROSTER --> STAFF: Cook or null
+alt cook found
+  STAFF -> STAFF: size of cook.specializations
+  alt contains spec AND size > 1
+    STAFF -> Cook: removeSpecializationInternal(spec)
+    STAFF --> MAN: true
+  else last specialization OR spec not found
+    alt last specialization
+      STAFF --> MAN: IllegalArgumentException
+    else spec not found
+      STAFF --> MAN: false
+    end
+  end
+else cook not found
+  STAFF --> MAN: false
+end
+@enduml

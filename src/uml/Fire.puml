@@ -1,0 +1,19 @@
+@startuml
+skinparam ParticipantPadding 10
+
+actor Manager as MAN
+participant StaffService as STAFF
+participant StaffRoster as ROSTER
+
+MAN -> STAFF: fireCookById(cookId)
+STAFF -> ROSTER: onDutyCookIds.remove(cookId)
+ROSTER --> STAFF: removedFromShift (true/false)
+
+STAFF -> ROSTER: find cook index by id
+alt found
+  STAFF -> ROSTER: hiredCooks.remove(index)
+  STAFF --> MAN: true
+else not found
+  STAFF --> MAN: false
+end
+@enduml

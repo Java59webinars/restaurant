@@ -1,0 +1,11 @@
+@startuml
+skinparam ParticipantPadding 10
+
+actor Manager as MAN
+participant StaffService as STAFF
+participant StaffRoster as ROSTER
+
+MAN -> STAFF: clearChef()
+STAFF -> ROSTER: chef = null
+STAFF --> MAN: done
+@enduml

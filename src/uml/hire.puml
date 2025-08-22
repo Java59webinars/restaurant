@@ -1,0 +1,16 @@
+@startuml
+skinparam ParticipantPadding 10
+
+actor Manager as MAN
+participant StaffService as STAFF
+participant StaffRoster as ROSTER
+
+MAN -> STAFF: hireCook(cook)
+STAFF -> ROSTER: scan hiredCooks for duplicate id
+alt id not used
+  STAFF -> ROSTER: hiredCooks.add(cook)
+  STAFF --> MAN: (done)
+else id already used
+  STAFF --> MAN: IllegalArgumentException
+end
+@enduml

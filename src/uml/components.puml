@@ -1,0 +1,160 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+' ==== Enums ====
+enum Specialization {
+  PIZZA
+  GRILL
+  PASTRY
+  COCKTAILS
+  SUSHI
+}
+enum Unit {
+  KG
+  G
+  L
+  ML
+  PCS
+}
+enum ShiftStatus {
+  PLANNING
+  OPEN
+  CLOSED
+}
+enum OrderStatus {
+  NEW
+  REJECTED
+  ACCEPTED
+  IN_PROGRESS
+  READY
+  ISSUED
+  CANCELED
+}
+enum OrderItemStatus {
+  PLANNED
+  QUEUED
+  COOKING
+  READY
+  CANCELED
+}
+enum RequestStatus {
+  NEW
+  SENT
+  CONFIRMED
+  REJECTED
+}
+
+' ==== People ====
+abstract class Employee {
+  id : String
+  name : String
+  specializations : ArrayList
+}
+class Chef
+class Cook {
+  onDuty : boolean
+}
+Employee <|-- Chef
+Employee <|-- Cook
+
+' ==== Recipe & Ingredients ====
+abstract class Recipe {
+  number : int
+  title : String
+  description : String
+  prepMinutes : int
+  specialization : Specialization
+}
+class Ingredient {
+  code : String
+  name : String
+  unit : Unit
+}
+class IngredientPortion {
+  amount : double
+  unit : Unit
+}
+Recipe -- IngredientPortion
+IngredientPortion -- Ingredient
+
+' ==== Menus ====
+abstract class MenuBase {
+  items : ArrayList
+}
+class MenuItemBase {
+  recipeTitle : String
+  specialization : Specialization
+}
+
+class GlobalMenu extends MenuBase
+class GlobalMenuItem extends MenuItemBase {
+  active : boolean
+}
+GlobalMenu *-- GlobalMenuItem
+GlobalMenuItem -- Recipe
+
+class DailyMenu extends MenuBase {
+  date : String
+}
+class DailyMenuItem extends MenuItemBase {
+  recipeNumber : int
+  currentLimit : int
+  enabled : boolean
+}
+DailyMenu *-- DailyMenuItem
+DailyMenuItem -- Recipe
+
+' ==== Inventory ====
+class Stock {
+  lines : ArrayList
+}
+class StockLine {
+  available : double
+  reserved : double
+  unit : Unit
+}
+Stock *-- StockLine
+StockLine -- Ingredient
+
+class RestockRequest {
+  requestId : String
+  createdAt : String
+  reason : String
+  status : RequestStatus
+  lines : ArrayList
+}
+class RestockLine {
+  amount : double
+  unit : Unit
+}
+RestockRequest *-- RestockLine
+RestockLine -- Ingredient
+
+' ==== Orders ====
+class Order {
+  orderNo : String
+  createdAt : String
+  status : OrderStatus
+  items : ArrayList
+}
+class OrderItem {
+  lineNo : int
+  recipeNumber : int
+  qty : int
+  status : OrderItemStatus
+  eta : String
+  assignedTo : String
+}
+Order *-- OrderItem
+OrderItem -- Recipe
+
+' ==== Shift ====
+class Shift {
+  date : String
+  restaurantOpen : String
+  kitchenClose : String
+  status : ShiftStatus
+  disabledSpecializations : ArrayList
+}
+Shift -- DailyMenu
+@enduml

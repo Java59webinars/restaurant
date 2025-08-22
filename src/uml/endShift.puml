@@ -1,0 +1,17 @@
+@startuml
+skinparam ParticipantPadding 10
+
+actor Manager as MAN
+participant StaffService as STAFF
+participant StaffRoster as ROSTER
+
+MAN -> STAFF: endShift(cookId)
+STAFF -> ROSTER: removeFromOnDuty(cookId)
+ROSTER --> STAFF: removed? (true/false)
+alt removed == true
+  STAFF -> STAFF: recompute availability\n(hasCookFor(...) as needed)
+  STAFF --> MAN: true
+else removed == false
+  STAFF --> MAN: false
+end
+@enduml

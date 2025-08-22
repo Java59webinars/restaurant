@@ -1,0 +1,22 @@
+@startuml
+skinparam ParticipantPadding 10
+
+actor Manager as MAN
+participant StaffService as STAFF
+participant StaffRoster as ROSTER
+
+MAN -> STAFF: addSpecialization(cookId, spec)
+STAFF -> ROSTER: findCookById(cookId)
+ROSTER --> STAFF: Cook or null
+alt cook found
+  STAFF -> STAFF: spec in cook.specializations?
+  alt not present
+    STAFF -> Cook: addSpecializationInternal(spec)
+    STAFF --> MAN: true
+  else already present
+    STAFF --> MAN: false
+  end
+else cook not found
+  STAFF --> MAN: false
+end
+@enduml

@@ -1,0 +1,22 @@
+@startuml
+skinparam ParticipantPadding 10
+
+actor Manager as MAN
+participant StaffService as STAFF
+participant StaffRoster as ROSTER
+
+MAN -> STAFF: setChef(chef)
+STAFF -> ROSTER: current chef?
+ROSTER --> STAFF: chef or null
+alt no chef yet
+  STAFF -> ROSTER: set chef = input
+  STAFF --> MAN: done
+else chef exists
+  alt same id
+    STAFF -> ROSTER: overwrite data (update)
+    STAFF --> MAN: done
+  else different id
+    STAFF --> MAN: IllegalStateException
+  end
+end
+@enduml

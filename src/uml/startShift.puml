@@ -1,0 +1,17 @@
+@startuml
+skinparam ParticipantPadding 10
+
+actor Manager as MAN
+participant StaffService as STAFF
+participant StaffRoster as ROSTER
+
+MAN -> STAFF: startShift(cookId)
+STAFF -> ROSTER: findCookById(cookId)
+ROSTER --> STAFF: Cook or null
+alt cook found AND not on duty
+  STAFF -> ROSTER: onDutyCookIds.add(cookId)
+  STAFF --> MAN: true
+else cook not found OR already on duty
+  STAFF --> MAN: false
+end
+@enduml
